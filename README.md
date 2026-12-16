@@ -86,6 +86,38 @@ python -m pip install pytest
 pytest
 ```
 
+## Demo rápida
+
+Salida de ejemplo con datos ficticios (microempresa de Madrid y ayuda de crecimiento de enero):
+
+```console
+$ python radar.py
+Microempresa de ejemplo encaja en: Ayuda de crecimiento de enero
+Honorarios si se concede el máximo: 2,000.00 €
+
+$ python memoria.py
+BORRADOR DE MEMORIA DE SOLICITUD
+⚠️ REQUIERE REVISIÓN HUMANA: este texto es un borrador generado
+   automáticamente y debe revisarse y completarse antes de presentarlo.
+
+1. Datos de la empresa solicitante
+   - Nombre: Microempresa de ejemplo
+   - Sector: comercio
+   - Provincia: Madrid
+   - Empleados: 6
+   - Antigüedad: 3 años
+
+2. Ayuda solicitada
+   - Convocatoria: Ayuda de crecimiento de enero
+   - Plazo de solicitud: del 01/01/2027 al 31/01/2027
+   - Importe máximo de la ayuda: 20,000.00 €
+
+3. Inversión prevista
+   La empresa prevé una inversión de 35,000.00 € destinada a
+   [DESCRIBIR EL PROYECTO: qué se va a hacer, con qué medios y en qué plazo].
+[...]
+```
+
 ## Qué demuestra este proyecto del autor
 
 - **Datos:** modelado de perfiles de empresa y convocatorias como estructuras tipadas (`dataclasses`) y reglas de encaje explícitas y comprobables.
