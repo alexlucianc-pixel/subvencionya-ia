@@ -23,7 +23,7 @@ SubvenciónYa convierte ese proceso en un flujo continuo y asistido por IA:
 
 ## Arquitectura
 
-![Arquitectura](arquitectura.png?v=2)
+![Arquitectura](arquitectura.png?v=3)
 
 - **Radar de convocatorias oficiales:** vigilancia continua de las fuentes oficiales para detectar nuevas ayudas, cambios y fechas clave.
 - **Cruce de requisitos con el perfil de empresa:** comparación automática de las bases de cada convocatoria con las características de la empresa para identificar encajes reales.
