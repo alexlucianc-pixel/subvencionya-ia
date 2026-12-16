@@ -4,6 +4,11 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_desarrollo-F59E0B)
 
+## Enlaces
+
+- 🌐 **Web:** [SubvenciónYa](https://muse.ai/s/pagina-web-de-servicios-xvz7sixnxrxkwxqxh/VvL2FDv_ZmhTF0cwkBT9eq_2Crgc4sITWZsCcZM73xE)
+- 📸 **Instagram:** [@subvencionya](https://www.instagram.com/subvencionya/)
+
 ## El problema
 
 Las ayudas para pymes se publican repartidas entre distintas administraciones y organismos, con plazos a menudo cortos y requisitos escritos en lenguaje administrativo. Para una microempresa o una pyme sin equipo dedicado a subvenciones, el coste de estar al día, entender las bases y preparar la documentación compite directamente con el día a día del negocio.
