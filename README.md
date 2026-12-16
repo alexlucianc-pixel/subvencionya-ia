@@ -35,3 +35,38 @@ Cobro solo a éxito: un 10% de la ayuda concedida. Si la ayuda no se concede, no
 Estado actual: marca definida, web con formulario, panel de clientes y primera tanda de empresas contactadas.
 
 Próximos pasos: ampliar la cobertura del radar de convocatorias, afinar el cruce de requisitos, seguir automatizando la generación de memorias y reforzar el control de plazos y requerimientos.
+
+## Cómo ejecutarlo
+
+Requiere Python 3.10 o superior. Sin dependencias en tiempo de ejecución: solo biblioteca estándar.
+
+Ejecutar el ejemplo del radar (microempresa ficticia de Madrid y ayuda de crecimiento de enero):
+
+```bash
+python radar.py
+```
+
+Generar el borrador de memoria de ejemplo (requiere revisión humana):
+
+```bash
+python memoria.py
+```
+
+Ejecutar los tests (instala pytest si no lo tienes):
+
+```bash
+python -m pip install pytest
+pytest
+```
+
+## Estructura del proyecto
+
+```text
+subvencionya-ia/
+├── README.md          # Presentación, arquitectura y modelo de negocio
+├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
+├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
+├── test_radar.py      # Tests con pytest de encaja() y honorarios()
+├── requirements.txt   # Sin dependencias; pytest comentado para los tests
+└── .gitignore         # .gitignore estándar de Python
+```
