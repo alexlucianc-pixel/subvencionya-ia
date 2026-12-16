@@ -1,0 +1,3 @@
+# Sin dependencias en tiempo de ejecución: solo biblioteca estándar de Python.
+# Para ejecutar los tests, instala pytest:
+# pytest
