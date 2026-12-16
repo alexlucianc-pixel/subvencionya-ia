@@ -1,12 +1,33 @@
-# SubvenciónYa — IA aplicada.
+# SubvenciónYa — IA aplicada a ayudas para pymes
 
-Problema: miles de ayudas para pymes quedan sin pedir por desconocimiento y papeleo. Solución: sistema con IA que vigila convocatorias oficiales, cruza requisitos con el perfil de cada empresa, prepara la memoria y la solicitud, y controla plazos. El cliente solo revisa y firma. Modelo: cobro solo a éxito. Estado: marca, web con formulario, panel de clientes y primera tanda de empresas contactadas.
+> **Que ninguna pyme pierda una ayuda por desconocimiento o papeleo.** SubvenciónYa vigila las convocatorias oficiales, cruza los requisitos con el perfil de cada empresa y prepara la solicitud: el cliente solo revisa y firma.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_desarrollo-F59E0B)
+
+## El problema
+
+Las ayudas para pymes se publican repartidas entre distintas administraciones y organismos, con plazos a menudo cortos y requisitos escritos en lenguaje administrativo. Para una microempresa o una pyme sin equipo dedicado a subvenciones, el coste de estar al día, entender las bases y preparar la documentación compite directamente con el día a día del negocio.
+
+El resultado es conocido en el sector: convocatorias que se conocen tarde, solicitudes que no se presentan por falta de tiempo y requerimientos que se pierden entre el correo y los vencimientos. Sin necesidad de cifras espectaculares, el problema es de información, de plazos y de papeleo — tres cosas que un sistema bien automatizado puede vigilar mejor que una persona a tiempo parcial.
+
+## La solución
+
+SubvenciónYa convierte ese proceso en un flujo continuo y asistido por IA:
+
+- **Detecta:** un radar vigila las fuentes oficiales y registra nuevas convocatorias, cambios y fechas clave.
+- **Cruza:** cada ayuda se compara con el perfil de la empresa (sector, tamaño, antigüedad, territorio) para quedarse solo con encajes reales.
+- **Prepara:** la IA genera el borrador de la memoria y de la solicitud a partir de los datos de la empresa, siempre con revisión humana antes de presentar.
+- **Controla:** seguimiento de plazos, subsanaciones y requerimientos hasta la resolución.
+
+**Modelo de negocio:** cobro solo a éxito, un 10 % de la ayuda concedida. Si la ayuda no se concede, no se cobra.
 
 ## Arquitectura
 
+![Arquitectura](arquitectura.png)
+
 - **Radar de convocatorias oficiales:** vigilancia continua de las fuentes oficiales para detectar nuevas ayudas, cambios y fechas clave.
 - **Cruce de requisitos con el perfil de empresa:** comparación automática de las bases de cada convocatoria con las características de la empresa para identificar encajes reales.
-- **Generación de memoria con IA:** preparación asistida de la memoria y de la documentación de la solicitud a partir de los datos de la empresa.
+- **Generación de memoria con IA:** preparación asistida de la memoria y de la documentación de la solicitud a partir de los datos de la empresa, con revisión humana obligatoria.
 - **Control de plazos y requerimientos:** seguimiento de vencimientos, subsanaciones y requerimientos para que ningún trámite quede fuera de plazo.
 - **Panel de clientes:** espacio de seguimiento donde cada empresa consulta sus ayudas detectadas, el estado de sus solicitudes y las acciones pendientes.
 
@@ -19,22 +40,28 @@ Problema: miles de ayudas para pymes quedan sin pedir por desconocimiento y pape
 
 ## Stack
 
-- **Datos:** fuentes oficiales de convocatorias y perfiles de empresa estructurados.
-- **Automatización:** procesos programados de vigilancia, cruce de requisitos y avisos de plazos.
-- **Agentes IA:** agentes especializados en analizar bases, valorar encajes y redactar memorias.
-- **Web:** página pública con formulario de captación de empresas interesadas.
-- **Panel:** panel de clientes para seguir ayudas, solicitudes y vencimientos.
-- **Correo:** comunicaciones y recordatorios de plazos y requerimientos.
+| Área | Enfoque |
+| --- | --- |
+| **Datos** | Fuentes oficiales de convocatorias y perfiles de empresa estructurados |
+| **Automatización** | Procesos programados de vigilancia, cruce de requisitos y avisos de plazos |
+| **Agentes IA** | Agentes especializados en analizar bases, valorar encajes y redactar memorias |
+| **Web** | Página pública con formulario de captación de empresas interesadas |
+| **Panel** | Panel de clientes para seguir ayudas, solicitudes y vencimientos |
+| **Correo** | Comunicaciones y recordatorios de plazos y requerimientos |
+| **Código de este repo** | Python 3.10+ con biblioteca estándar y tests con pytest |
 
-## Modelo de negocio
+## Estructura del proyecto
 
-Cobro solo a éxito: un 10% de la ayuda concedida. Si la ayuda no se concede, no se cobra.
-
-## Estado y próximos pasos
-
-Estado actual: marca definida, web con formulario, panel de clientes y primera tanda de empresas contactadas.
-
-Próximos pasos: ampliar la cobertura del radar de convocatorias, afinar el cruce de requisitos, seguir automatizando la generación de memorias y reforzar el control de plazos y requerimientos.
+```text
+subvencionya-ia/
+├── README.md          # Presentación, arquitectura y modelo de negocio
+├── arquitectura.png   # Diagrama de arquitectura del sistema
+├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
+├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
+├── test_radar.py      # Tests con pytest de encaja() y honorarios()
+├── requirements.txt   # Sin dependencias; pytest comentado para los tests
+└── .gitignore         # .gitignore estándar de Python
+```
 
 ## Cómo ejecutarlo
 
@@ -59,14 +86,26 @@ python -m pip install pytest
 pytest
 ```
 
-## Estructura del proyecto
+## Qué demuestra este proyecto del autor
 
-```text
-subvencionya-ia/
-├── README.md          # Presentación, arquitectura y modelo de negocio
-├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
-├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
-├── test_radar.py      # Tests con pytest de encaja() y honorarios()
-├── requirements.txt   # Sin dependencias; pytest comentado para los tests
-└── .gitignore         # .gitignore estándar de Python
-```
+- **Datos:** modelado de perfiles de empresa y convocatorias como estructuras tipadas (`dataclasses`) y reglas de encaje explícitas y comprobables.
+- **Automatización:** diseño de un flujo de vigilancia, cruce, preparación y control de plazos pensado para funcionar de forma continua sin intervención manual repetitiva.
+- **IA aplicada:** uso de la IA donde aporta valor real — analizar bases y redactar borradores — con revisión humana como parte del diseño, no como parche.
+- **Producto:** problema concreto, cliente claro, modelo de negocio simple (10 % solo a éxito) y una primera versión ya en marcha: marca, web con formulario, panel de clientes y primera tanda de empresas contactadas.
+- **Ingeniería:** código limpio y comentado en español, tests con pytest que cubren los casos límite y documentación pensada para que otra persona pueda ejecutar el proyecto en minutos.
+
+## Estado y próximos pasos
+
+**Estado actual:** marca definida, web con formulario, panel de clientes y primera tanda de empresas contactadas. Este repositorio recoge el núcleo de ejemplo del radar y de la generación de memorias, con datos ficticios.
+
+**Próximos pasos:**
+
+- Ampliar la cobertura del radar a más fuentes oficiales.
+- Afinar el cruce de requisitos con más reglas por tipo de convocatoria.
+- Seguir automatizando la generación de memorias manteniendo la revisión humana.
+- Reforzar el control de plazos y requerimientos con avisos anticipados.
+- Medir la calidad de los encajes para reducir falsos positivos.
+
+---
+
+*Proyecto en desarrollo. Todos los datos de este repositorio son ficticios; no contiene datos de clientes. Los borradores generados requieren revisión humana antes de su presentación.*
