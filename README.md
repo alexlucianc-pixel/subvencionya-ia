@@ -224,3 +224,7 @@ Los cambios por versión están en [CHANGELOG.md](CHANGELOG.md).
 ---
 
 *Producto en producción; repositorio público con el núcleo de lógica de negocio. Todos los datos de este repositorio son ficticios; no contiene credenciales ni datos de clientes. Los borradores generados requieren revisión humana antes de su presentación.*
+
+## Licencia
+
+© 2026 Alexandru Lucian Cretu Zenovei. Todos los derechos reservados. Este repositorio se publica solo para revisión y portfolio: no se concede licencia para copiarlo, modificarlo, distribuirlo ni usarlo comercialmente sin permiso previo por escrito. Ver [LICENSE](LICENSE).
