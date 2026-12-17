@@ -8,6 +8,8 @@
 
 - 🌐 **Web:** [SubvenciónYa](https://muse.ai/s/pagina-web-de-servicios-xvz7sixnxrxkwxqxh/VvL2FDv_ZmhTF0cwkBT9eq_2Crgc4sITWZsCcZM73xE)
 - 📸 **Instagram:** [@subvencionya](https://www.instagram.com/subvencionya/)
+- 🏗️ **Arquitectura:** [ARQUITECTURA.md](ARQUITECTURA.md) — diagrama Mermaid, componentes y flujos paso a paso
+- 🎬 **Demo técnica:** [DEMO.md](DEMO.md) — recorrido con empresa ficticia, entradas, salidas y análisis fundamentado
 
 ## El problema
 
@@ -36,12 +38,16 @@ SubvenciónYa convierte ese proceso en un flujo continuo y asistido por IA:
 - **Control de plazos y requerimientos:** seguimiento de vencimientos, subsanaciones y requerimientos para que ningún trámite quede fuera de plazo.
 - **Panel de clientes:** espacio de seguimiento donde cada empresa consulta sus ayudas detectadas, el estado de sus solicitudes y las acciones pendientes.
 
+Detalle completo con diagrama Mermaid en [ARQUITECTURA.md](ARQUITECTURA.md).
+
 ## Cómo funciona
 
 1. La empresa completa su perfil con los datos básicos de su actividad.
 2. El radar detecta convocatorias oficiales y el sistema cruza sus requisitos con ese perfil.
 3. La IA prepara la memoria y la solicitud; el cliente solo revisa y firma.
 4. El sistema controla plazos y requerimientos hasta la resolución de la ayuda.
+
+Recorrido completo con entradas y salidas de ejemplo en [DEMO.md](DEMO.md).
 
 ## Stack
 
@@ -60,6 +66,8 @@ SubvenciónYa convierte ese proceso en un flujo continuo y asistido por IA:
 ```text
 subvencionya-ia/
 ├── README.md          # Presentación, arquitectura y modelo de negocio
+├── ARQUITECTURA.md    # Diagrama Mermaid, componentes y flujos paso a paso
+├── DEMO.md            # Demo técnica con empresa ficticia y análisis fundamentado
 ├── arquitectura.png   # Diagrama de arquitectura del sistema
 ├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
 ├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
@@ -123,6 +131,23 @@ BORRADOR DE MEMORIA DE SOLICITUD
 [...]
 ```
 
+Demo técnica completa en [DEMO.md](DEMO.md).
+
+## Resultados verificables
+
+Lo que se puede comprobar hoy en este repositorio, sin métricas inventadas:
+
+- **Tests automatizados:** `test_radar.py` contiene 8 funciones de test (9 casos en total, porque el caso de plazo cerrado está parametrizado antes de la apertura y después del cierre) que cubren `encaja()` — caso que encaja, antigüedad insuficiente, demasiados empleados, sector no admitido y plazo cerrado — y `honorarios()` — 10 %, cero sin concesión y rechazo de importes negativos.
+- **Cómo ejecutarlos:**
+
+```bash
+python -m pip install pytest
+pytest
+```
+
+- **Ejemplos ejecutables:** `python radar.py` y `python memoria.py` reproducen la salida ficticia de la demo rápida.
+- **Métricas de precisión: pendientes de datos reales.** Todavía no hay un conjunto de datos reales etiquetado con el que medir precisión o exhaustividad del cruce, así que no se publica ninguna cifra de ese tipo.
+
 ## Qué demuestra este proyecto del autor
 
 - **Datos:** modelado de perfiles de empresa y convocatorias como estructuras tipadas (`dataclasses`) y reglas de encaje explícitas y comprobables.
@@ -141,7 +166,7 @@ BORRADOR DE MEMORIA DE SOLICITUD
 - Afinar el cruce de requisitos con más reglas por tipo de convocatoria.
 - Seguir automatizando la generación de memorias manteniendo la revisión humana.
 - Reforzar el control de plazos y requerimientos con avisos anticipados.
-- Medir la calidad de los encajes para reducir falsos positivos.
+- Medir la calidad de los encajes cuando haya datos reales etiquetados.
 
 ---
 
