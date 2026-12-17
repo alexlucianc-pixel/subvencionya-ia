@@ -228,3 +228,14 @@ Los cambios por versión están en [CHANGELOG.md](CHANGELOG.md).
 ## Licencia
 
 © 2026 Alexandru Lucian Cretu Zenovei. Todos los derechos reservados. Este repositorio se publica solo para revisión y portfolio: no se concede licencia para copiarlo, modificarlo, distribuirlo ni usarlo comercialmente sin permiso previo por escrito. Ver [LICENSE](LICENSE).
+
+## Chatbox web con IA
+
+La web incorpora un chatbox de atención con IA para resolver dudas de pymes sobre ayudas y orientarlas hacia la auditoría. El backend del chat es un Cloudflare Worker ([`chat-worker.js`](chat-worker.js)) que:
+
+- Recibe el historial de mensajes por `POST` en JSON y responde en JSON.
+- Usa el modelo **Llama 3.3 70B** (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`) a través del binding `env.AI` de Workers AI.
+- Aplica un prompt de sistema que limita el asistente a ayudas y subvenciones para pymes en España, con tono claro y sin inventar convocatorias ni importes: si no está seguro, deriva a la auditoría.
+- Limita el historial a los últimos 10 mensajes y la respuesta a 400 tokens.
+
+Sin claves ni datos en el código: el acceso al modelo va por el binding del Worker, sin credenciales en el repositorio, y el chat no guarda datos de clientes.
