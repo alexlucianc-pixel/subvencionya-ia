@@ -2,7 +2,7 @@
 
 > **Que ninguna pyme pierda una ayuda por desconocimiento o papeleo.** SubvenciónYa vigila las convocatorias oficiales, cruza los requisitos con el perfil de cada empresa y prepara la solicitud: el cliente solo revisa y firma.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_producci%C3%B3n-16A34A)
+[![Tests](https://github.com/alexlucianc-pixel/subvencionya-ia/actions/workflows/tests.yml/badge.svg)](https://github.com/alexlucianc-pixel/subvencionya-ia/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_producci%C3%B3n-16A34A)
 
 ## Enlaces
 
@@ -88,21 +88,24 @@ Recorrido completo con entradas y salidas de demostración en [DEMO.md](DEMO.md)
 
 ```text
 subvencionya-ia/
-├── README.md          # Presentación, arquitectura y modelo de negocio
-├── ARQUITECTURA.md    # Diagrama Mermaid, componentes y flujos paso a paso
-├── DEMO.md            # Demo técnica con empresa ficticia y análisis fundamentado
-├── arquitectura.png   # Diagrama de arquitectura del sistema
-├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
-├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
-├── test_radar.py      # Tests con pytest de encaja() y honorarios()
-├── test_memoria.py    # Tests con pytest de generar_memoria()
-├── examples/          # Demostraciones con datos ficticios
-├── pyproject.toml     # Configuración del proyecto Python
-├── requirements.txt   # Sin dependencias; pytest comentado para los tests
-├── CHANGELOG.md       # Historial de cambios
-├── CONTRIBUTING.md    # Guía de contribución
-├── SECURITY.md        # Política de seguridad
-└── .gitignore         # .gitignore estándar de Python
+├── README.md               # Presentación, arquitectura y modelo de negocio
+├── arquitectura.png        # Diagrama de arquitectura del sistema
+├── radar.py                # Dataclasses Empresa y Ayuda, encaja() y honorarios()
+├── memoria.py              # Borrador de memoria de solicitud (revisión humana)
+├── test_radar.py           # Tests con pytest de encaja() y honorarios()
+├── test_memoria.py         # Tests con pytest del borrador de memoria
+├── examples/
+│   └── ejemplo_completo.py # Flujo completo con datos ficticios
+├── pyproject.toml          # Metadatos y configuración de pytest y ruff
+├── requirements.txt        # Sin dependencias; pytest comentado para los tests
+├── CONTRIBUTING.md         # Cómo contribuir y comprobaciones previas
+├── SECURITY.md             # Cómo informar de un problema de seguridad
+├── CHANGELOG.md            # Registro de cambios por versión
+├── .github/
+│   ├── workflows/tests.yml # CI: tests en Python 3.10–3.13 en cada push y PR
+│   ├── ISSUE_TEMPLATE/     # Plantillas de error y de propuesta de mejora
+│   └── pull_request_template.md
+└── .gitignore              # .gitignore estándar de Python
 ```
 
 ## Cómo ejecutarlo
@@ -196,6 +199,25 @@ pytest
 - Escalar la captación y el seguimiento de empresas manteniendo la revisión humana.
 - Reforzar los avisos anticipados de plazos y requerimientos.
 - Medir la calidad de los encajes cuando haya datos reales etiquetados.
+
+## Limitaciones y privacidad
+
+- Este repositorio es el núcleo de ejemplo del sistema, con datos ficticios: no contiene datos de clientes ni debe contenerlos.
+- Las reglas de encaje son las básicas (antigüedad, tamaño, sector y plazo); cada convocatoria real puede añadir requisitos propios que hay que revisar en sus bases oficiales.
+- Ningún borrador se presenta de forma automática: la memoria requiere revisión humana y la solicitud la firma y presenta el cliente con su certificado.
+- Sin licencia de código abierto por ahora: el código se muestra como portfolio y no se concede permiso de reutilización hasta que el autor decida la licencia.
+
+## Contribuir
+
+Consulta [CONTRIBUTING.md](CONTRIBUTING.md): entorno local, comprobaciones antes de enviar y estilo del proyecto. Los tests se ejecutan automáticamente en GitHub Actions en cada push y pull request.
+
+## Seguridad
+
+Si encuentras un problema de seguridad, no lo publiques en un issue: sigue [SECURITY.md](SECURITY.md).
+
+## Registro de cambios
+
+Los cambios por versión están en [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
