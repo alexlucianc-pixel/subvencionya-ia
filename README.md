@@ -89,6 +89,8 @@ Recorrido completo con entradas y salidas de demostración en [DEMO.md](DEMO.md)
 ```text
 subvencionya-ia/
 ├── README.md               # Presentación, arquitectura y modelo de negocio
+├── ARQUITECTURA.md          # Detalle de la arquitectura del sistema
+├── DEMO.md                  # Demostración del flujo con datos ficticios
 ├── arquitectura.png        # Diagrama de arquitectura del sistema
 ├── radar.py                # Dataclasses Empresa y Ayuda, encaja() y honorarios()
 ├── memoria.py              # Borrador de memoria de solicitud (revisión humana)
