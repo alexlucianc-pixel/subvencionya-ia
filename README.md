@@ -6,7 +6,7 @@
 
 ## Enlaces
 
-- 🌐 **Web:** [SubvenciónYa](https://muse.ai/s/pagina-web-de-servicios-xvz7sixnxrxkwxqxh/VvL2FDv_ZmhTF0cwkBT9eq_2Crgc4sITWZsCcZM73xE)
+- 🌐 **Web:** [SubvenciónYa](https://subvencionya.pages.dev/)
 - 📸 **Instagram:** [@subvencionya](https://www.instagram.com/subvencionya/)
 - 🏗️ **Arquitectura:** [ARQUITECTURA.md](ARQUITECTURA.md) — diagrama Mermaid, componentes y flujos paso a paso
 - 🎬 **Demo técnica:** [DEMO.md](DEMO.md) — recorrido con empresa ficticia, entradas, salidas y análisis fundamentado
