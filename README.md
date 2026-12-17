@@ -2,7 +2,7 @@
 
 > **Que ninguna pyme pierda una ayuda por desconocimiento o papeleo.** SubvenciónYa vigila las convocatorias oficiales, cruza los requisitos con el perfil de cada empresa y prepara la solicitud: el cliente solo revisa y firma.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_desarrollo-F59E0B)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![IA aplicada](https://img.shields.io/badge/IA-aplicada-7C3AED) ![Automatización](https://img.shields.io/badge/Automatizaci%C3%B3n-datos_y_procesos-0EA5E9) ![Estado](https://img.shields.io/badge/Estado-en_producci%C3%B3n-16A34A)
 
 ## Enlaces
 
@@ -10,6 +10,29 @@
 - 📸 **Instagram:** [@subvencionya](https://www.instagram.com/subvencionya/)
 - 🏗️ **Arquitectura:** [ARQUITECTURA.md](ARQUITECTURA.md) — diagrama Mermaid, componentes y flujos paso a paso
 - 🎬 **Demo técnica:** [DEMO.md](DEMO.md) — recorrido con empresa ficticia, entradas, salidas y análisis fundamentado
+
+## Producto en producción
+
+SubvenciónYa está operativo como servicio. Lo que funciona hoy:
+
+- **Web pública con formulario de auditoría:** las empresas dejan sus datos en un formulario (Google Forms) y cada envío genera un aviso por correo para su revisión.
+- **Panel privado de clientes operativo:** seguimiento de ayudas detectadas, estado de solicitudes, plazos y acciones pendientes.
+- **Correo del proyecto:** canal de comunicación con empresas y de avisos de plazos y requerimientos.
+- **Instagram con publicaciones programadas:** contenido de captación y divulgación sobre ayudas para pymes.
+- **Captación por correo en marcha:** contacto proactivo con empresas que pueden encajar en convocatorias abiertas.
+- **Agentes de IA en el flujo de trabajo:** preparan el análisis de encaje y los borradores de memoria, siempre con revisión humana antes de presentar nada.
+
+Sin credenciales ni datos de clientes en este repositorio: el producto en producción y sus datos viven fuera del código público.
+
+## Repositorio público
+
+Este repositorio es la parte pública y verificable del proyecto:
+
+- **Núcleo de lógica de negocio en Python:** `radar.py` (reglas de encaje empresa–ayuda y honorarios solo a éxito) y `memoria.py` (generación del borrador de memoria con revisión humana).
+- **Arquitectura de referencia:** [ARQUITECTURA.md](ARQUITECTURA.md) con diagrama Mermaid y flujos, y [DEMO.md](DEMO.md) con la demo técnica paso a paso.
+- **Tests automatizados:** `test_radar.py` y `test_memoria.py` cubren las reglas de encaje, los honorarios y la generación de memorias.
+
+El código público usa datos ficticios en sus demostraciones; la operación real con clientes no se expone aquí.
 
 ## El problema
 
@@ -47,7 +70,7 @@ Detalle completo con diagrama Mermaid en [ARQUITECTURA.md](ARQUITECTURA.md).
 3. La IA prepara la memoria y la solicitud; el cliente solo revisa y firma.
 4. El sistema controla plazos y requerimientos hasta la resolución de la ayuda.
 
-Recorrido completo con entradas y salidas de ejemplo en [DEMO.md](DEMO.md).
+Recorrido completo con entradas y salidas de demostración en [DEMO.md](DEMO.md).
 
 ## Stack
 
@@ -56,10 +79,10 @@ Recorrido completo con entradas y salidas de ejemplo en [DEMO.md](DEMO.md).
 | **Datos** | Fuentes oficiales de convocatorias y perfiles de empresa estructurados |
 | **Automatización** | Procesos programados de vigilancia, cruce de requisitos y avisos de plazos |
 | **Agentes IA** | Agentes especializados en analizar bases, valorar encajes y redactar memorias |
-| **Web** | Página pública con formulario de captación de empresas interesadas |
-| **Panel** | Panel de clientes para seguir ayudas, solicitudes y vencimientos |
-| **Correo** | Comunicaciones y recordatorios de plazos y requerimientos |
-| **Código de este repo** | Python 3.10+ con biblioteca estándar y tests con pytest |
+| **Web** | Página pública con formulario de auditoría (Google Forms con aviso por correo) |
+| **Panel** | Panel privado de clientes para seguir ayudas, solicitudes y vencimientos |
+| **Correo** | Correo del proyecto, captación y recordatorios de plazos y requerimientos |
+| **Repositorio público** | Núcleo en Python 3.10+ con biblioteca estándar y tests con pytest |
 
 ## Estructura del proyecto
 
@@ -72,21 +95,27 @@ subvencionya-ia/
 ├── radar.py           # Dataclasses Empresa y Ayuda, encaja() y honorarios()
 ├── memoria.py         # Borrador de memoria de solicitud (revisión humana)
 ├── test_radar.py      # Tests con pytest de encaja() y honorarios()
+├── test_memoria.py    # Tests con pytest de generar_memoria()
+├── examples/          # Demostraciones con datos ficticios
+├── pyproject.toml     # Configuración del proyecto Python
 ├── requirements.txt   # Sin dependencias; pytest comentado para los tests
+├── CHANGELOG.md       # Historial de cambios
+├── CONTRIBUTING.md    # Guía de contribución
+├── SECURITY.md        # Política de seguridad
 └── .gitignore         # .gitignore estándar de Python
 ```
 
 ## Cómo ejecutarlo
 
-Requiere Python 3.10 o superior. Sin dependencias en tiempo de ejecución: solo biblioteca estándar.
+El núcleo público requiere Python 3.10 o superior. Sin dependencias en tiempo de ejecución: solo biblioteca estándar.
 
-Ejecutar el ejemplo del radar (microempresa ficticia de Madrid y ayuda de crecimiento de enero):
+Ejecutar la demostración del radar (microempresa ficticia de Madrid y ayuda de crecimiento de enero):
 
 ```bash
 python radar.py
 ```
 
-Generar el borrador de memoria de ejemplo (requiere revisión humana):
+Generar el borrador de memoria de demostración (requiere revisión humana):
 
 ```bash
 python memoria.py
@@ -101,7 +130,7 @@ pytest
 
 ## Demo rápida
 
-Salida de ejemplo con datos ficticios (microempresa de Madrid y ayuda de crecimiento de enero):
+Salida de demostración con datos ficticios (microempresa de Madrid y ayuda de crecimiento de enero):
 
 ```console
 $ python radar.py
@@ -137,7 +166,7 @@ Demo técnica completa en [DEMO.md](DEMO.md).
 
 Lo que se puede comprobar hoy en este repositorio, sin métricas inventadas:
 
-- **Tests automatizados:** `test_radar.py` contiene 8 funciones de test (9 casos en total, porque el caso de plazo cerrado está parametrizado antes de la apertura y después del cierre) que cubren `encaja()` — caso que encaja, antigüedad insuficiente, demasiados empleados, sector no admitido y plazo cerrado — y `honorarios()` — 10 %, cero sin concesión y rechazo de importes negativos.
+- **Tests automatizados:** 12 funciones de test (14 casos en total, con los casos parametrizados de plazo cerrado y de inversión no válida) entre `test_radar.py` — encaje, antigüedad insuficiente, demasiados empleados, sector no admitido, plazo cerrado y honorarios — y `test_memoria.py` — aviso de revisión humana, datos de empresa y ayuda, huecos a completar e inversión no válida.
 - **Cómo ejecutarlos:**
 
 ```bash
@@ -145,29 +174,29 @@ python -m pip install pytest
 pytest
 ```
 
-- **Ejemplos ejecutables:** `python radar.py` y `python memoria.py` reproducen la salida ficticia de la demo rápida.
+- **Demostraciones ejecutables:** `python radar.py` y `python memoria.py` reproducen la salida ficticia de la demo rápida.
 - **Métricas de precisión: pendientes de datos reales.** Todavía no hay un conjunto de datos reales etiquetado con el que medir precisión o exhaustividad del cruce, así que no se publica ninguna cifra de ese tipo.
 
 ## Qué demuestra este proyecto del autor
 
 - **Datos:** modelado de perfiles de empresa y convocatorias como estructuras tipadas (`dataclasses`) y reglas de encaje explícitas y comprobables.
-- **Automatización:** diseño de un flujo de vigilancia, cruce, preparación y control de plazos pensado para funcionar de forma continua sin intervención manual repetitiva.
+- **Automatización:** un flujo operativo de vigilancia, cruce, preparación y control de plazos, con captación y avisos por correo ya en marcha.
 - **IA aplicada:** uso de la IA donde aporta valor real — analizar bases y redactar borradores — con revisión humana como parte del diseño, no como parche.
-- **Producto:** problema concreto, cliente claro, modelo de negocio simple (10 % solo a éxito) y una primera versión ya en marcha: marca, web con formulario, panel de clientes y primera tanda de empresas contactadas.
-- **Ingeniería:** código limpio y comentado en español, tests con pytest que cubren los casos límite y documentación pensada para que otra persona pueda ejecutar el proyecto en minutos.
+- **Producto:** problema concreto, cliente claro, modelo de negocio simple (10 % solo a éxito) y un servicio en producción: web con formulario de auditoría, panel privado de clientes, correo del proyecto, Instagram y captación activa.
+- **Ingeniería:** código limpio y comentado en español, tests con pytest que cubren los casos límite y documentación pensada para que otra persona pueda ejecutar el núcleo público en minutos.
 
 ## Estado y próximos pasos
 
-**Estado actual:** marca definida, web con formulario, panel de clientes y primera tanda de empresas contactadas. Este repositorio recoge el núcleo de ejemplo del radar y de la generación de memorias, con datos ficticios.
+**Estado actual:** producto en producción (web con formulario de auditoría y aviso por correo, panel privado de clientes operativo, correo del proyecto, Instagram con publicaciones programadas, captación por correo en marcha y agentes de IA con revisión humana) y repositorio público con el núcleo de lógica de negocio, la arquitectura de referencia y los tests.
 
 **Próximos pasos:**
 
-- Ampliar la cobertura del radar a más fuentes oficiales.
-- Afinar el cruce de requisitos con más reglas por tipo de convocatoria.
-- Seguir automatizando la generación de memorias manteniendo la revisión humana.
-- Reforzar el control de plazos y requerimientos con avisos anticipados.
+- Ampliar la cobertura del radar a más fuentes oficiales y tipos de convocatoria.
+- Afinar el cruce de requisitos con más reglas por tipo de ayuda.
+- Escalar la captación y el seguimiento de empresas manteniendo la revisión humana.
+- Reforzar los avisos anticipados de plazos y requerimientos.
 - Medir la calidad de los encajes cuando haya datos reales etiquetados.
 
 ---
 
-*Proyecto en desarrollo. Todos los datos de este repositorio son ficticios; no contiene datos de clientes. Los borradores generados requieren revisión humana antes de su presentación.*
+*Producto en producción; repositorio público con el núcleo de lógica de negocio. Todos los datos de este repositorio son ficticios; no contiene credenciales ni datos de clientes. Los borradores generados requieren revisión humana antes de su presentación.*
