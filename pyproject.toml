@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subvencionya-ia"
+version = "0.1.0"
+description = "Núcleo de ejemplo de SubvenciónYa: radar de encaje de ayudas para pymes y borrador de memoria con revisión humana."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/alexlucianc-pixel/subvencionya-ia"
+
+[tool.setuptools]
+py-modules = ["radar", "memoria"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
