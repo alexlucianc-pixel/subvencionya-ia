@@ -90,3 +90,26 @@ flowchart LR
 - `arquitectura.png`: diagrama visual del flujo (Radar → Cruce IA → Memoria → Cliente → Control).
 
 Sin datos reales de clientes: todos los ejemplos del repositorio son ficticios.
+
+## Chatbox web con IA
+
+La web pública incorpora un chatbox de atención con IA. Su backend es un Cloudflare Worker cuyo código público está en [`chat-worker.js`](chat-worker.js):
+
+```mermaid
+flowchart LR
+    VISITANTE["Visitante de la web"] --> CHATBOX["Chatbox en la web"]
+    CHATBOX -->|"POST JSON: historial de mensajes"| WORKER["Cloudflare Worker: chat-worker.js"]
+    WORKER -->|"env.AI.run"| MODELO["Llama 3.3 70B (@cf/meta/llama-3.3-70b-instruct-fp8-fast)"]
+    MODELO --> WORKER
+    WORKER -->|"JSON: respuesta"| CHATBOX
+    CHATBOX --> VISITANTE
+```
+
+Flujo paso a paso:
+
+1. La persona escribe en el chatbox de la web.
+2. El frontend envía por `POST` el historial de mensajes en JSON al Worker.
+3. El Worker antepone el prompt de sistema (asistente de SubvenciónYa, solo ayudas para pymes en España, sin inventar convocatorias ni importes y derivando a la auditoría si no está seguro), recorta el historial a los últimos 10 mensajes y llama al modelo Llama 3.3 70B mediante el binding `env.AI` de Workers AI, con un máximo de 400 tokens de respuesta.
+4. El Worker devuelve la respuesta en JSON y el chatbox la muestra.
+
+Seguridad y datos: no hay claves en el código —el acceso al modelo va por el binding del Worker— ni datos de clientes en el repositorio; el chat orienta y deriva a la auditoría, no sustituye la revisión humana.
